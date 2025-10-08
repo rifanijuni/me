@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom Colors */
+  --color-neon: #00f0ff;
+  --color-cyber: #ff00aa;
+  --color-matrix: #00ff88;
+  --color-void: #0a0a0a;
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-dark-glass: rgba(0, 0, 0, 0.3);
+
+  /* Custom Fonts */
+  --font-family-sans: "Inter", sans-serif;
+  --font-family-mono: "Fira Code", monospace;
+
+  /* Custom Animations */
+  --animate-morph: morph 8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  /* --animate-gradient: gradient 8s linear infinite; */
+  --animate-reveal: reveal 1.5s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  --animate-slide: slide 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  --animate-scale: scale 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-text-gradient: textGradient 8s linear infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-bounce-slow: bounce 3s infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+/* Define Keyframes */
+@keyframes morph {
+  0%, 100% { 
+    border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    transform: scale(1);
+  }
+  25% { 
+    border-radius: 30% 60% 70% 40%/50% 60% 30% 60%;
+    transform: scale(1.05);
+  }
+  50% { 
+    border-radius: 50% 50% 50% 50%/50% 50% 50% 50%;
+    transform: scale(0.95);
+  }
+  75% { 
+    border-radius: 70% 30% 50% 50%/40% 70% 60% 30%;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  25% { 
+    transform: translateY(-20px) translateX(10px) rotate(5deg);
+  }
+  50% { 
+    transform: translateY(-30px) translateX(-5px) rotate(-3deg);
+  }
+  75% { 
+    transform: translateY(-10px) translateX(-10px) rotate(3deg);
+  }
+}
+
+/* @keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+} */
+
+@keyframes reveal {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide {
+  0% { transform: translateX(-30px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scale {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes textGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
+  100% { box-shadow: 0 0 30px rgba(255, 0, 170, 0.8); }
+}
